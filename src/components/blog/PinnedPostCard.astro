@@ -17,11 +17,11 @@ const { coverImage, description, publishDate, title } = post.data;
 const href = postPath(canonicalSlug(post.id), locale);
 ---
 
-<a class="group block" href={href}>
+<a class="group block h-full" href={href}>
 	<article
-		class="border-special-light overflow-hidden rounded-lg border transition-colors group-hover:border-accent"
+		class="border-special-light flex h-full flex-col overflow-hidden rounded-lg border transition-colors group-hover:border-accent"
 	>
-		<div class="bg-special-lighter aspect-video">
+		<div class="bg-special-lighter aspect-video shrink-0">
 			{
 				coverImage ? (
 					<Image
@@ -40,7 +40,7 @@ const href = postPath(canonicalSlug(post.id), locale);
 			}
 		</div>
 		<div class="p-4">
-			<h3 class="title text-accent-2 mb-1 line-clamp-2 text-base font-semibold group-hover:underline">
+			<h3 class="title text-accent-2 mb-1 line-clamp-2 min-h-[2lh] text-base font-semibold group-hover:underline">
 				{post.data.draft && <span class="text-red-500">(Draft) </span>}
 				{title}
 			</h3>
