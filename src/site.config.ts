@@ -6,7 +6,7 @@ export const siteConfig: SiteConfig = {
 	title: "Xavier's Data Forge",
 	author: "Xavier (Chih-Ying) Yen",
 	description:
-		"Data engineer forging AI agents, MLOps pipelines, and Rust tooling for ML. Author of From Pythonista to Rustacean.",
+		"Head of AI at a startup, forging LLM agents, evals, MLOps workflows, and Rust tooling for AI. Author of From Pythonista to Rustacean and co-maintainer of zerostack.",
 	// Primary/default locale of the site is Traditional Chinese. Per-page locale
 	// (and og:locale) is overridden on the /en/ routes via SiteMeta.locale.
 	lang: "zh-Hant",

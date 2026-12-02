@@ -7,7 +7,7 @@ import PageLayout from "@/layouts/Base.astro";
 
 const meta = {
 	description:
-		"關於 Xavier（顏志穎）—資料工程師，鍛造 AI Agent、MLOps 工作流與 Rust 於 ML 領域的工具，著有《從 Pythonista 到 Rustacean》。",
+		"關於 Xavier (顏志穎)：新創公司 Head of AI，鍛造 LLM agent、eval、MLOps 工作流，以及 Rust 於 AI 領域的工具。著有《從 Pythonista 到 Rustacean》，zerostack 共同維護者。",
 	title: "About",
 	locale: "zh-Hant" as const,
 	alternates: buildAlternates({
@@ -28,25 +28,64 @@ const meta = {
 	/>
 	<div class="prose prose-sm prose-cactus max-w-none">
 		<p>
-			嗨 陌生人！我是 Xavier，一名資料／機器學習工程師，著有《從 Pythonista 到
-			Rustacean：資料從業者的第一本 Rust 指南》，帶領 Python
-			出身的資料工作者跨入 Rust 的世界，內容涵蓋 Rust 基礎、PyO3 整合，以及
-			Candle／Burn 的 AI 模型訓練實戰。
+			嗨，我是 Xavier (顏志穎)，目前在一家 AI 新創公司擔任 Head of
+			AI，負責 LLM 系統、agent，以及讓它們在換模型之後依然可靠的評估方法。
+		</p>
+
+		<h2>我在做什麼</h2>
+		<p>
+			我相信 LLM 很難被完全控制，所以比起追求完美的 prompt，我更在意怎麼量測它。這也是我在開源上花最多時間的地方：我是
+			<a href="https://github.com/gi-dellav/zerostack">zerostack</a>
+			(一個用 Rust 寫的極簡 coding agent) 的共同維護者，我設計了它的長期記憶和 hook
+			系統，並為它寫了專用的評估工具 zseval。
 		</p>
 		<p>
-			我相信打造優秀的資料解決方案就像鍛造一件器物，選對素材、掌握火候、反覆敲打，最終才能淬鍊出真正有用的成品。<em>Xavier’s
-			Data Forge（鍛造資料）</em>就是對這個理念的期許，把原始、雜亂的資料當作待煉的鐵料，以匠人之心反覆錘鍊成可靠的洞察與系統。
+			我也相信開源精神與 we can fix everything，所以在 PyO3、rig、HuggingFace Candle 和
+			NVIDIA 的 cuda-rust 都留下過貢獻。另外做了 colab-rust，讓人可以直接在 Colab 上寫
+			Rust。
+		</p>
+
+		<h2>我是怎麼走到這裡的</h2>
+		<p>
+			我是物理出身，習慣用建模與實驗驗證的方式拆解問題。早期在工研院，我用貝氏最佳化找新材料，也用
+			YOLO 在產線上做即時異常偵測，後者後來拿下了台美專利。之後到 Ericsson
+			待了將近五年，擔任資料工程師，負責電信網路最佳化的 ML pipeline 與資料基礎建設。
 		</p>
 		<p>
-			我在材料與電信領域累積了超過五年的實戰經驗，從以貝氏最佳化（Bayesian
-			Optimization）探索新材料，到運用 YOLO
-			在產線缺陷釀成問題之前即時揪出異常，親手打造端對端機器學習解決方案。
+			工作之外，這段路上我也一直維持寫作分享的習慣。2021 年在 iThome
+			鐵人賽寫的《然後模型就死在 Jupyter Notebook 了》拿到佳作；2023
+			年的系列則一路長成了一本近 800 頁的書：《從 Pythonista 到
+			Rustacean：資料從業者的第一本 Rust 指南》(深智數位，2026)。
 		</p>
+
+		<h2>演講與講座</h2>
+		<h3>研討會與社群活動</h3>
+		<ul>
+			<li>2026/10/20　Omarchy Taipei：《Agent Omakase》</li>
+			<li>
+				2026/10/17　PyCon Taiwan 2026：《別把 GIL 時代的思維帶進 Free-threaded
+				Python：從 Rust 視角重新理解 Python 並行》
+			</li>
+		</ul>
+		<h3>線上講座</h3>
+		<ul>
+			<li>
+				2026/11/29　《99% 準確的模型，可能一點用都沒有》：《StatQuest 圖解機器學習》第 8
+				章導讀，並與作者 Josh Starmer 對談
+			</li>
+			<li>
+				2026/10/11　《不如就約在知識的邊界：用 Gemini Notebook 快速理解新概念 (以 Rust
+				為例)》
+			</li>
+			<li>2026/5/24　《當同事說「這檔案我打不開」：一個資料人的 AI 工作流》</li>
+			<li>2026/4/26　《你的 Python，其實偷偷在用 Rust，那你呢？》</li>
+		</ul>
+
+		<h2>關於這個網站</h2>
 		<p>
-			近年我將重心延伸至 Rust ML 生態系，並持續投入開源貢獻，最近參與了
-			<a href="https://github.com/gi-dellav/zerostack">zerostack</a>，一個以 Rust
-			寫成、主打極低記憶體佔用的輕量級 coding agent
-			harness。<br />從鐵人賽系列文到開源協作、再到出版第一本書，我始終抱持著終身學習的熱忱，永遠對新的工具與想法保持好奇，並樂於為每一道擺上鐵砧的難題，找到更有效的解法。
+			Xavier's Data Forge
+			這個名字來自我對工作的想像：原始資料像待煉的材料，要反覆敲打才會變成可靠的東西。這裡記錄我在
+			agent、eval 和 Rust 上踩過的坑。
 		</p>
 	</div>
 </PageLayout>

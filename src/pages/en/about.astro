@@ -7,7 +7,7 @@ import PageLayout from "@/layouts/Base.astro";
 
 const meta = {
 	description:
-		"About Xavier (Chih-Ying) Yen — data engineer forging AI agents, MLOps pipelines, and Rust tooling for ML; author of From Pythonista to Rustacean.",
+		"About Xavier (Chih-Ying) Yen: Head of AI at a startup, forging LLM agents, evals, MLOps workflows, and Rust tooling for AI. Author of From Pythonista to Rustacean and co-maintainer of zerostack.",
 	title: "About",
 	locale: "en" as const,
 	alternates: buildAlternates({
@@ -28,37 +28,78 @@ const meta = {
 	/>
 	<div class="prose prose-sm prose-cactus max-w-none">
 		<p>
-			Hi stranger, I’m Xavier — a data and machine learning engineer, and the
-			author of <em>From Pythonista to Rustacean: A Data Practitioner’s First
-			Guide to Rust</em> (《從 Pythonista 到 Rustacean：資料從業者的第一本 Rust
-			指南》), which walks Python-rooted data professionals into the Rust world,
-			covering Rust fundamentals, PyO3 integration, and hands-on AI model
-			training with Candle and Burn.
+			Hi, I'm Xavier (Chih-Ying Yen). I'm currently Head of AI at an AI startup,
+			where I'm responsible for LLM systems, agents, and the evaluation methods
+			that keep them reliable after a model swap.
+		</p>
+
+		<h2>What I do</h2>
+		<p>
+			I believe LLMs can never be fully controlled, so rather than chasing the
+			perfect prompt, I care more about how to measure them. That is also where
+			most of my open-source time goes: I co-maintain
+			<a href="https://github.com/gi-dellav/zerostack">zerostack</a> (a minimal
+			coding agent written in Rust), where I designed its long-term memory and
+			hook system and wrote zseval, its dedicated evaluation tool.
 		</p>
 		<p>
-			I believe that crafting a great data solution is much like forging a fine
-			tool: choosing the right material, controlling the heat, and hammering it
-			again and again until something genuinely useful is tempered into shape.
-			<em>Xavier’s Data Forge</em> is my aspiration toward that philosophy —
-			treating raw, messy data as iron ore waiting to be smelted, and refining
-			it with a craftsman’s discipline into reliable insights and systems.
+			I also believe in open source and in "we can fix everything", so I have
+			left contributions in PyO3, rig, HuggingFace Candle, and NVIDIA's cuda-rust.
+			I also built colab-rust, which lets you write Rust directly in Colab.
+		</p>
+
+		<h2>How I got here</h2>
+		<p>
+			I come from physics, so I tend to break problems down by modelling them and
+			verifying with experiments. Early on at ITRI, I used Bayesian optimization
+			to search for new materials and YOLO for real-time anomaly detection on
+			production lines; the latter went on to earn patents in Taiwan and the US.
+			I then spent close to five years at Ericsson as a data engineer, owning the
+			ML pipelines and data infrastructure behind telecom network optimization.
 		</p>
 		<p>
-			With over five years of hands-on experience across the materials and
-			telecom industries, I’ve built end-to-end machine learning solutions
-			ranging from discovering new materials with Bayesian Optimization to
-			catching production-line defects with YOLO before they turn into real
-			problems.
+			Outside of work, I have kept writing and sharing along the way. My 2021
+			iThome Ironman series, "And Then the Model Died in a Jupyter Notebook",
+			won an honorable mention; the 2023 series grew into a book of nearly 800
+			pages: <em>From Pythonista to Rustacean: A Data Practitioner's First Guide
+			to Rust</em> (《從 Pythonista 到 Rustacean：資料從業者的第一本 Rust 指南》,
+			DrMaster, 2026).
 		</p>
+
+		<h2>Talks</h2>
+		<h3>Conferences and community events</h3>
+		<ul>
+			<li>2026/10/20　Omarchy Taipei: "Agent Omakase"</li>
+			<li>
+				2026/10/17　PyCon Taiwan 2026: "Don't Bring GIL-Era Thinking into
+				Free-threaded Python: Rethinking Python Concurrency from a Rust
+				Perspective"
+			</li>
+		</ul>
+		<h3>Online talks</h3>
+		<ul>
+			<li>
+				2026/11/29　"A 99% Accurate Model Might Be Completely Useless": a guided
+				reading of Chapter 8 of <em>The StatQuest Illustrated Guide to Machine
+				Learning</em>, with a conversation with its author Josh Starmer
+			</li>
+			<li>
+				2026/10/11　"Meet Me at the Edge of Knowledge: Understanding New Concepts
+				Fast with Gemini Notebook (Rust as the Example)"
+			</li>
+			<li>
+				2026/5/24　"When a Colleague Says 'I Can't Open This File': A Data
+				Person's AI Workflow"
+			</li>
+			<li>2026/4/26　"Your Python Is Secretly Using Rust. What About You?"</li>
+		</ul>
+
+		<h2>About this site</h2>
 		<p>
-			More recently I’ve extended my focus into the Rust ML ecosystem and remain
-			an active open-source contributor — most notably on <a
-			href="https://github.com/gi-dellav/zerostack">zerostack</a>, a lightweight,
-			memory-efficient coding agent harness written in Rust.<br />From writing
-			technical series and collaborating in the open, to shipping my first book,
-			I’m driven by a lifelong appetite for learning, always curious about new
-			tools and ideas, and always looking for a more effective way to solve the
-			problem on the anvil.
+			The name <em>Xavier's Data Forge</em> comes from how I picture the work: raw
+			data is material waiting to be forged, and it only becomes something
+			reliable after being hammered again and again. This is where I write down
+			the pitfalls I have hit in agents, evals, and Rust.
 		</p>
 	</div>
 </PageLayout>
