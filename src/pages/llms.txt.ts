@@ -1,4 +1,4 @@
-import { getAllPosts } from "@/data/post";
+import { getListedPosts } from "@/data/post";
 import { canonicalSlug, postPath } from "@/i18n";
 import { siteConfig } from "@/site.config";
 
@@ -7,7 +7,7 @@ import { siteConfig } from "@/site.config";
  *  sync with content on every build. English mirrors live under /en/; each post's
  *  page carries its own hreflang, so we list the canonical zh URLs here. */
 export const GET = async () => {
-	const posts = (await getAllPosts()).sort(
+	const posts = (await getListedPosts("zh-Hant")).sort(
 		(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
 	);
 

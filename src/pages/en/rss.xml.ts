@@ -1,10 +1,10 @@
 import rss from "@astrojs/rss";
-import { getPostsByLocale } from "@/data/post";
+import { getListedPosts } from "@/data/post";
 import { canonicalSlug } from "@/i18n";
 import { siteConfig } from "@/site.config";
 
 export const GET = async () => {
-	const posts = await getPostsByLocale("en");
+	const posts = await getListedPosts("en");
 
 	return rss({
 		title: siteConfig.title,

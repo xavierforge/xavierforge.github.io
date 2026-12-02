@@ -17,6 +17,14 @@ export async function getPostsByLocale(locale: Locale): Promise<CollectionEntry<
 	});
 }
 
+/** Posts for a locale that belong in listings: `getPostsByLocale` minus entries
+ *  with `listed: false` (hub/index pages). Listing routes (home list, /posts, tags,
+ *  RSS, llms.txt) use this; the per-post routes, og-image and pinned cards use the
+ *  unfiltered lists so an unlisted post still builds and can be pinned. */
+export async function getListedPosts(locale: Locale): Promise<CollectionEntry<"post">[]> {
+	return (await getPostsByLocale(locale)).filter((entry) => entry.data.listed);
+}
+
 /** The Chinese (default-locale) posts — what every zh listing/route consumes
  *  (index, /posts, tags, RSS, og-image, the [...slug] builder). Excludes the
  *  `.en.md` translations and any `lang: en` English-only originals. */

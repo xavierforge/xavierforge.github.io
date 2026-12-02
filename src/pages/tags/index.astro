@@ -1,9 +1,9 @@
 ---
-import { getAllPosts, getUniqueTagsWithCount } from "@/data/post";
+import { getListedPosts, getUniqueTagsWithCount } from "@/data/post";
 import { buildAlternates, localizePath } from "@/i18n";
 import PageLayout from "@/layouts/Base.astro";
 
-const allPosts = await getAllPosts();
+const allPosts = await getListedPosts("zh-Hant");
 const allTags = getUniqueTagsWithCount(allPosts);
 
 const meta = {

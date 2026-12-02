@@ -1,9 +1,9 @@
 ---
-import { getPostsByLocale, getUniqueTagsWithCount } from "@/data/post";
+import { getListedPosts, getUniqueTagsWithCount } from "@/data/post";
 import { buildAlternates, localizePath } from "@/i18n";
 import PageLayout from "@/layouts/Base.astro";
 
-const allPosts = await getPostsByLocale("en");
+const allPosts = await getListedPosts("en");
 const allTags = getUniqueTagsWithCount(allPosts);
 
 const meta = {

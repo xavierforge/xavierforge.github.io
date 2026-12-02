@@ -49,6 +49,10 @@ const post = defineCollection({
 				.optional()
 				.transform((val) => (val ? new Date(val) : undefined)),
 			pinned: z.boolean().default(false),
+			// `listed: false` keeps a post out of every listing (home list, /posts, tags,
+			// RSS, llms.txt) while it still builds at its URL and can be pinned. Used for
+			// index/hub pages such as a series overview. See getListedPosts in post.ts.
+			listed: z.boolean().default(true),
 		}),
 });
 

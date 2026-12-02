@@ -4,14 +4,14 @@ import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { Icon } from "astro-icon/components";
 import PostPreview from "@/components/blog/PostPreview.astro";
 import Pagination from "@/components/Paginator.astro";
-import { getPostsByLocale, getTagMeta, getUniqueTags } from "@/data/post";
+import { getListedPosts, getTagMeta, getUniqueTags } from "@/data/post";
 import { buildAlternates, localizePath } from "@/i18n";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
 
 // English mirror of /tags/[tag]/[...page].
 export const getStaticPaths = (async ({ paginate }) => {
-	const allPosts = await getPostsByLocale("en");
+	const allPosts = await getListedPosts("en");
 	const sortedPosts = allPosts.sort(collectionDateSort);
 	const uniqueTags = getUniqueTags(sortedPosts);
 
