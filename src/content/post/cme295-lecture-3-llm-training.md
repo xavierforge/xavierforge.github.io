@@ -188,7 +188,7 @@ LoRA 的出發點是，post-training 的資料量遠小於 pre-training，用數
   這裡模型的架構通常是以下兩種之一：
     - Pre-trained LLM 加上 classification head：把 decoder-only LLM 原本的 LM head (把 hidden state 投影到整個詞彙表、預測下一個 token) 換成一個只輸出單一數值的 linear head，分數取自序列最後一個 token 的 hidden state。
       選最後一個 token 的原因在於 causal attention 只有最後一個 token 看得到整段 prompt 與回應，實務上常直接從 SFT 後的模型初始化，讓 reward model 繼承它對語言與任務的理解。
-    - Encoder-only 模型 (如 BERT)：在序列開頭加上特殊的 `[CLS]` token，由於 encoder 是雙向 attention，`[CLS]` 的 hidden state 能彙整整段序列的資訊，再接一層 linear projection 輸出分數。|
+    - Encoder-only 模型 (如 BERT)：在序列開頭加上特殊的 `[CLS]` token，由於 encoder 是雙向 attention，`[CLS]` 的 hidden state 能彙整整段序列的資訊，再接一層 linear projection 輸出分數。
       這類模型小、便宜、推論快，但 context 長度和理解能力都有限。
 - Reinforcement Learning (讓模型對齊偏好)：把 Reward model 當成評分者，讓模型自己生成回應、取得分數，再用 RL 演算法更新模型 (通常使用 PPO)，使它傾向產生高分的回應，同時不讓模型偏離 SFT 模型太遠。
   為此，此階段的目標函數會額外加上一項 KL penalty：$\max_\theta \; \mathbb{E}\big[r(x, y)\big] - \beta \, D_{KL}\big(\pi_\theta \,\|\, \pi_{\text{ref}}\big)$，其中 $\pi_{\text{ref}}$ 是 SFT 後的模型，這一項限制避免了正在訓練的模型 $\pi_\theta$ 為了刷高分數而鑽 reward model 的漏洞 (reward hacking)，或把 SFT 學到的能力丟掉。
