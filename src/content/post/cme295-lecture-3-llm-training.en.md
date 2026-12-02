@@ -7,7 +7,7 @@ coverImage:
   alt: "Stanford CME 295 Lecture 3: LLM training cover"
 tags: [Stanford CME 295, LLM, Post-training, 讀書筆記]
 draft: false
-sourceHash: 2122a74ebe67f88a
+sourceHash: cb1f8e49f7d57db8
 ---
 :::caution[AI-translated]
 This article was machine-translated from the original Chinese with AI assistance.
@@ -123,7 +123,6 @@ A few key points on training:
   At a larger scale, pre-training → mid-training → long-context extension is itself a curriculum: learn general knowledge first, then strengthen specific capabilities, and only extend context at the end.
 - Mixing long and short data: the mixture includes both long documents and mid-training data, to keep the model from losing its short-text abilities while learning long text.
 - Longer training helps: doing extension with more tokens works better.
-- RoPE extension: the model's positional encoding has only been trained on positions within 8K; applying it directly to longer positions goes beyond the range of angles it has seen, so RoPE needs adjusting to let the model handle more distant positions.
 - Document packing and intra-document masking: pack multiple documents into the same long sequence to improve training efficiency, while using a mask so tokens can only attend to content within the same document, preventing the model from forming spurious associations across unrelated documents.
 
 ## Supervised Fine-tuning (SFT) and LoRA
@@ -236,7 +235,7 @@ Training is an online loop that repeats over and over:
 After the update, go back to step 1 and generate again with the updated model.
 So PPO training has to maintain four models at once: the $\pi_\theta$ being trained, the $\pi_{\text{ref}}$ that provides the KL baseline, the reward model, and the value model. Compute and memory costs are both high, there are many hyperparameters, and training is hard to stabilize.
 Note that there are two different levels here: the KL penalty belongs to the objective function and defines "what counts as a good model"; PPO is the optimization method and decides "how to find such a model."
-Also be careful to distinguish two different reference models: $\pi_{\text{ref}}$ is the post-SFT model, fixed throughout training, which the KL penalty uses to limit how far the model can drift "in total"; $\pi_{\text{old}}$ is the previous round's model, updated every round, which PPO's clipping uses to limit the model "at each step"
+Also be careful to distinguish two different reference models: $\pi_{\text{ref}}$ is the post-SFT model, fixed throughout training, which the KL penalty uses to limit how far the model can drift "in total"; $\pi_{\text{old}}$ is the previous round's model, updated every round, which PPO's clipping uses to limit how far the model can drift "at each step".
 
 ### DPO: Preference Optimization Without RL
 

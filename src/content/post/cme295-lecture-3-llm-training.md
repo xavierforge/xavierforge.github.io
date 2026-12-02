@@ -116,7 +116,6 @@ Attention 的計算量隨序列長度快速增加，而且長文件在訓練資�
   從更大的尺度看，pre-training → mid-training → long-context extension 本身也是一種 curriculum：先學通用知識，再補強特定能力，最後才延長 context。
 - 長短資料混合：配比同時包含長文件與 mid-training 的資料，避免模型在學長文本時把短文本的能力丟掉。
 - 延長訓練有幫助：用更多 token 做 extension，效果更好。
-- RoPE extension：模型的位置編碼只在 8K 以內的位置訓練過，直接套到更長的位置會超出它見過的角度範圍，因此需要調整 RoPE，讓模型能處理更遠的位置。
 - Document packing 與 intra-document masking：把多份文件拼進同一條長序列以提高訓練效率，同時用 mask 讓 token 只能 attend 到同一份文件內的內容，避免模型在不相關的文件之間建立虛假的關聯。
 
 ## 監督式微調 (SFT) 與 LoRA
@@ -229,7 +228,7 @@ RLHF 最常用的演算法是 PPO (Proximal Policy Optimization)，它把生成�
 更新完成後，回到第 1 步，用更新後的模型重新生成。
 因此 PPO 訓練時需要同時維護四個模型：正在訓練的 $\pi_\theta$、提供 KL 基準的 $\pi_{\text{ref}}$、reward model，以及 value model，計算與記憶體成本都很高，超參數也多，訓練不容易穩定。
 注意這裡有兩個不同層次的東西：KL penalty 屬於目標函數，定義「什麼樣的模型算好」；PPO 是最佳化方法，決定「怎麼找到這樣的模型」。
-也要注意區分兩個不同的參考模型：$\pi_{\text{ref}}$ 是 SFT 後的模型，在整個訓練過程中固定不變，KL penalty 用它來限制模型「總共」能偏離多遠；$\pi_{\text{old}}$ 是上一輪的模型，每一輪都會更新，PPO 的 clipping 用它來限制模型「每一步」
+也要注意區分兩個不同的參考模型：$\pi_{\text{ref}}$ 是 SFT 後的模型，在整個訓練過程中固定不變，KL penalty 用它來限制模型「總共」能偏離多遠；$\pi_{\text{old}}$ 是上一輪的模型，每一輪都會更新，PPO 的 clipping 用它來限制模型「每一步」能偏離多遠。
 
 ### DPO：不需要 RL 的偏好最佳化
 
