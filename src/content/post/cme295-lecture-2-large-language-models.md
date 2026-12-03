@@ -15,6 +15,7 @@ draft: false
 > 4. [用 RL 訓練 LLM，從 REINFORCE、PPO 到 GRPO](/posts/cme295-lecture-4-rl-with-llms/)
 > 5. [LLM Systems，從 FlashAttention 到 MTP](/posts/cme295-lecture-5-llm-systems/)
 > 6. [AI Agents，從 RAG 到 coding agent](/posts/cme295-lecture-6-ai-agents/)
+> 7. [LLM Evaluation，從 LaaJ 到 benchmark](/posts/cme295-lecture-7-llm-evaluation/)
 >
 > 文中示意圖皆取自或重繪自 [Stanford CME 295 課程簡報](https://cme295.stanford.edu/syllabus/)，版權歸原課程所有。
 

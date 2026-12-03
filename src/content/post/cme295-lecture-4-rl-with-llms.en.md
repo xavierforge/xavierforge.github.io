@@ -22,6 +22,7 @@ If anything reads oddly or looks wrong, please [leave a comment](#comments) and 
 > 4. **Training LLMs with RL, from REINFORCE and PPO to GRPO (this post)**
 > 5. [LLM Systems, from FlashAttention to MTP](/en/posts/cme295-lecture-5-llm-systems/)
 > 6. [AI Agents, from RAG to Coding Agents](/en/posts/cme295-lecture-6-ai-agents/)
+> 7. [LLM Evaluation, from LaaJ to Benchmarks](/en/posts/cme295-lecture-7-llm-evaluation/)
 >
 > All diagrams in this post are taken or redrawn from the [Stanford CME 295 course slides](https://cme295.stanford.edu/syllabus/); copyright belongs to the course.
 
