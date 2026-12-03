@@ -7,7 +7,7 @@ coverImage:
   alt: "Stanford CME 295 Lecture 1: Transformers cover"
 tags: [Stanford CME 295, Transformer, LLM, 讀書筆記]
 draft: false
-sourceHash: 563a1b54a0132421
+sourceHash: 42ea48a6608887dd
 ---
 :::caution[AI-translated]
 This article was machine-translated from the original Chinese with AI assistance.

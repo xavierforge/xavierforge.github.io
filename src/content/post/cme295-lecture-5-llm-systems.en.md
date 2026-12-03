@@ -7,7 +7,7 @@ coverImage:
   alt: "Stanford CME 295 Lecture 5: LLM Systems cover"
 tags: [Stanford CME 295, LLM, GPU, Distributed Training, Inference, 讀書筆記]
 draft: false
-sourceHash: dd087b88bb14fb91
+sourceHash: fa429932cb4f72b4
 ---
 :::caution[AI-translated]
 This article was machine-translated from the original Chinese with AI assistance.

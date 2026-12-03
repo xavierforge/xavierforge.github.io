@@ -7,7 +7,7 @@ coverImage:
   alt: "Stanford CME 295 Lecture 3: LLM training cover"
 tags: [Stanford CME 295, LLM, Post-training, 讀書筆記]
 draft: false
-sourceHash: cb1f8e49f7d57db8
+sourceHash: dc930defe5f3e495
 ---
 :::caution[AI-translated]
 This article was machine-translated from the original Chinese with AI assistance.

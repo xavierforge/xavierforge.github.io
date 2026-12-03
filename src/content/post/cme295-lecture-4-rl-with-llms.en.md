@@ -7,7 +7,7 @@ coverImage:
   alt: "Stanford CME 295 Lecture 4: Reinforcement Learning with LLMs cover"
 tags: [Stanford CME 295, LLM, Reinforcement Learning, Post-training, 讀書筆記]
 draft: false
-sourceHash: 6030903b9f4a2ddb
+sourceHash: 3bbb2bd712a3e192
 ---
 :::caution[AI-translated]
 This article was machine-translated from the original Chinese with AI assistance.

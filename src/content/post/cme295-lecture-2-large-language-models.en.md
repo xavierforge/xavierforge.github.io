@@ -7,7 +7,7 @@ coverImage:
   alt: "Stanford CME 295 Lecture 2: Large Language Models cover"
 tags: [Stanford CME 295, Transformer, LLM, 讀書筆記]
 draft: false
-sourceHash: 5fd8fe414fe44c31
+sourceHash: 03536cb37a9583cf
 ---
 :::caution[AI-translated]
 This article was machine-translated from the original Chinese with AI assistance.

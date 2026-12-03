@@ -7,7 +7,7 @@ coverImage:
   alt: "Stanford CME 295 Lecture 6: AI Agents cover"
 tags: [Stanford CME 295, LLM, AI Agent, RAG, Tool Calling, 讀書筆記]
 draft: false
-sourceHash: fb018557577d4695
+sourceHash: 70f9f13cc3ea17f6
 ---
 :::caution[AI-translated]
 This article was machine-translated from the original Chinese with AI assistance.
